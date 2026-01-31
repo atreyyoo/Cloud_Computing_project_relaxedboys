@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Confirm Booking</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: radial-gradient(circle at 60% 40%, #e0eafc 0%, #cfdef3 100%);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+    .svg-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .confirm-container {
+      width: 100%;
+      max-width: 480px;
+      margin: auto;
+      position: relative;
+      z-index: 2;
+      background: none;
+      box-shadow: none;
+      border-radius: 0;
+      padding: 0;
+    }
+    .confirm-header {
+      font-size: 2.3em;
+      font-weight: 800;
+      color: #2d3a4b;
+      letter-spacing: 2px;
+      text-align: center;
+      margin-bottom: 0.7em;
+      margin-top: 0;
+      position: relative;
+      z-index: 2;
+      animation: fadeIn 0.7s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .confirm-details {
+      background: rgba(255,255,255,0.8);
+      padding: 38px 44px 32px 44px;
+      border-radius: 22px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+      margin-bottom: 2.2em;
+      text-align: left;
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+      z-index: 2;
+      position: relative;
+      animation: fadeIn 1.2s;
+      border: 1.5px solid #e0eafc;
+    }
+    .confirm-details b {
+      color: #2d3a4b;
+      font-size: 1.08em;
+      font-weight: 700;
+    }
+    .confirm-details span {
+      font-weight: 700;
+      color: #28a745;
+      font-size: 1.08em;
+    }
+    .confirm-row {
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.13em;
+    }
+    .confirm-row:last-child {
+      margin-bottom: 0;
+    }
+    .confirm-btn {
+      width: 100%;
+      background: linear-gradient(90deg, #28a745 60%, #43e97b 100%);
+      color: white;
+      padding: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.18em;
+      font-weight: 700;
+      margin-bottom: 10px;
+      margin-top: 18px;
+      transition: background 0.3s, opacity 0.3s, box-shadow 0.3s;
+      opacity: 1;
+      box-shadow: 0 4px 16px rgba(40,167,69,0.13);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      letter-spacing: 1px;
+    }
+    .confirm-btn:hover {
+      background: linear-gradient(90deg, #1f7f35 60%, #43e97b 100%);
+      opacity: 0.8;
+      box-shadow: 0 8px 24px rgba(40,167,69,0.18);
+    }
+    .back-link {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: 500;
+      margin-bottom: 18px;
+      display: inline-block;
+      transition: color 0.2s, opacity 0.3s;
+      opacity: 1;
+      font-size: 1.12em;
+      text-align: center;
+      width: 100%;
+      margin-top: 8px;
+    }
+    .back-link:hover {
+      color: #0056b3;
+      opacity: 0.7;
+    }
+    .svg-icon {
+      width: 24px;
+      height: 24px;
+      vertical-align: middle;
+      flex-shrink: 0;
+      margin-right: 0px;
+    }
+  </style>
+</head>
+<body>
+  <div class="svg-bg">
+    <svg width="100vw" height="100vh" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;width:100vw;height:100vh;">
+      <ellipse cx="1200" cy="100" rx="320" ry="120" fill="#eafaf1" opacity="0.7"/>
+      <ellipse cx="300" cy="800" rx="340" ry="100" fill="#c3cfe2" opacity="0.5"/>
+      <ellipse cx="900" cy="600" rx="180" ry="60" fill="#e0eafc" opacity="0.6"/>
+      <ellipse cx="200" cy="200" rx="120" ry="60" fill="#cfdef3" opacity="0.4"/>
+      <ellipse cx="700" cy="400" rx="220" ry="80" fill="#f5f7fa" opacity="0.5"/>
+    </svg>
+  </div>
+  <div class="confirm-container">
+    <div class="confirm-header">Confirm Booking</div>
+    <div class="confirm-details">
+      <div class="confirm-row">Tutor: <b>{{ tutor_name }}</b></div>
+      <div class="confirm-row">Subject: <span>{{ subject }}</span></div>
+      <div class="confirm-row">Date: <b>{{ date }}</b></div>
+      <div class="confirm-row">Time: <b>{{ start_time }} &ndash; {{ end_time }}</b></div>
+      <form method="POST">
+        <button class="confirm-btn" type="submit">
+          <span class="svg-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" fill="#28a745"/><path d="M12 8v8M8 12h8" stroke="#fff" stroke-width="2"/></svg>
+          </span>
+          Confirm Booking
+        </button>
+      </form>
+    </div>
+    <a class="back-link" href="{{ url_for('profile_bp.dashboard') }}">&larr; Back to Dashboard</a>
+  </div>
+</body>
+</html>

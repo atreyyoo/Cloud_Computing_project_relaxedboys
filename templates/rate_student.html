@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Rate Student</title>
+  </head>
+  <body>
+    <h1>Rate Student for Session {{ slot.id }}</h1>
+    {% if error %}
+      <p style="color:red">{{ error }}</p>
+    {% endif %}
+    {% if success %}
+      <p style="color:green">Rating saved. Thank you.</p>
+      <p><a href="{{ url_for('profile_bp.dashboard') }}">Back to dashboard</a></p>
+    {% else %}
+      {% if already %}
+        <p>You have already rated this session.</p>
+      {% else %}
+        <form method="post">
+          <label for="rating">Rating (1-5)</label>
+          <input id="rating" name="rating" type="number" min="1" max="5">
+          <button type="submit">Submit Rating</button>
+        </form>
+      {% endif %}
+    {% endif %}
+  </body>
+</html>

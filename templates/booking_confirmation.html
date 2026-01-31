@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Booking Confirmed</title>
+</head>
+<body>
+  <h2>Booking Confirmed!</h2>
+
+  <p>Your booking has been confirmed.</p>
+  <p>Tutor: <strong>{{ slot.tutor.name }}</strong></p>
+  <p>Subject: <strong>{{ slot.subject }}</strong></p>
+  <p>Date: <strong>{{ slot.date }}</strong></p>
+  <p>Time: <strong>{{ slot.start_time }} – {{ slot.end_time }}</strong></p>
+
+  <br>
+  <a href="/dashboard">Go to Dashboard</a>
+  <br>
+  <a href="/view_slots">See other available slots</a>
+  {% if session.get('user_role') == 'student' and slot.id %}
+    <br>
+    <a href="{{ url_for('feedback_bp.submit_feedback', session_id=slot.id) }}">Leave Feedback for this Session</a>
+  {% endif %}
+</body>
+</html>

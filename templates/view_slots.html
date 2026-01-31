@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Available Tutoring Slots</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(120deg, #f5f7fa 0%, #c3cfe2 100%);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      background: #fff;
+      padding: 40px 48px;
+      border-radius: 18px;
+      box-shadow: 0 6px 32px rgba(0,0,0,0.10);
+      text-align: center;
+      min-width: 340px;
+      max-width: 900px;
+    }
+    h1 {
+      color: #2d3a4b;
+      margin-bottom: 10px;
+      font-size: 2em;
+      font-weight: 700;
+    }
+    .back-link {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: 500;
+      margin-bottom: 18px;
+      display: inline-block;
+      transition: color 0.2s, opacity 0.3s;
+      opacity: 1;
+    }
+    .back-link:hover {
+      color: #0056b3;
+      opacity: 0.7;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      background: #f9f9fb;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid #e0e0e0;
+      text-align: center;
+    }
+    th {
+      background: #eafaf1;
+      color: #28a745;
+      font-weight: 600;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .action-btn {
+      background: #f0f4fa;
+      color: #007bff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 0 4px;
+      transition: background 0.3s, color 0.3s, opacity 0.3s;
+      opacity: 1;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .action-btn:hover {
+      background: #e2e8f7;
+      color: #0056b3;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Available Tutoring Slots</h1>
+    {% if slots %}
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Tutor</th>
+          <th>Subject</th>
+          <th>Date</th>
+          <th>Start</th>
+          <th>End</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in slots %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ s.tutor_name }}</td>
+          <td>{{ s.subject }}</td>
+          <td>{{ s.date }}</td>
+          <td>{{ s.start_time }}</td>
+          <td>{{ s.end_time }}</td>
+          <td><a class="action-btn" href="{{ url_for('book_bp.book_slot', slot_id=s.id) }}">Book</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>No available slots right now.</p>
+    {% endif %}
+    <a class="back-link" href="{{ url_for('profile_bp.dashboard') }}">&larr; Back to Dashboard</a>
+  </div>
+</body>
+</html>

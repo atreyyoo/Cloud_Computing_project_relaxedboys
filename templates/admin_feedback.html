@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Admin - Feedback & Ratings</title>
+  </head>
+  <body>
+    <h1>All Feedback & Ratings</h1>
+    {% if not rows %}
+      <p>No feedback or ratings found.</p>
+    {% else %}
+      <table border="1" cellpadding="6">
+        <thead>
+          <tr>
+            <th>Session</th>
+            <th>Tutor</th>
+            <th>Student</th>
+            <th>Rating</th>
+            <th>Feedback</th>
+            <th>Feedback Date</th>
+            <th>Rating Date</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for r in rows %}
+          <tr>
+            <td>{{ r.session_id }}</td>
+            <td>{{ r.tutor_name or 'Unknown' }}</td>
+            <td>{{ r.student_name or 'Unknown' }}</td>
+            <td>{{ r.rating or '' }}</td>
+            <td>{{ r.feedback_text or '' }}</td>
+            <td>{{ r.feedback_date.strftime('%Y-%m-%d %H:%M') if r.feedback_date else '' }}</td>
+            <td>{{ r.rating_date.strftime('%Y-%m-%d %H:%M') if r.rating_date else '' }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </body>
+</html>

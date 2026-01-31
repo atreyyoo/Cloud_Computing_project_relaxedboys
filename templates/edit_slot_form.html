@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Slot</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(120deg, #f5f7fa 0%, #c3cfe2 100%);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      background: #fff;
+      padding: 40px 48px;
+      border-radius: 18px;
+      box-shadow: 0 6px 32px rgba(0,0,0,0.10);
+      text-align: center;
+      min-width: 340px;
+      max-width: 420px;
+    }
+    h1 {
+      color: #2d3a4b;
+      margin-bottom: 10px;
+      font-size: 2em;
+      font-weight: 700;
+    }
+    form {
+      background: #f0f4fa;
+      padding: 24px 18px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      margin-bottom: 18px;
+      text-align: left;
+      max-width: 340px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    label {
+      font-weight: 500;
+      color: #4e5d6c;
+      margin-bottom: 6px;
+      display: block;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 14px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+    button {
+      width: 100%;
+      background: #007bff;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1.08em;
+      font-weight: 600;
+      margin-bottom: 8px;
+      transition: background 0.3s, opacity 0.3s;
+      opacity: 1;
+    }
+    button:hover {
+      background: #0056b3;
+      opacity: 0.7;
+    }
+    .back-link {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: 500;
+      margin-bottom: 18px;
+      display: inline-block;
+      transition: color 0.2s, opacity 0.3s;
+      opacity: 1;
+    }
+    .back-link:hover {
+      color: #0056b3;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Edit Slot</h1>
+    <form method="POST">
+      <label>Date:</label>
+      <input type="text" name="date" value="{{ slot.date }}" required />
+      <label>Start Time:</label>
+      <input type="text" name="start_time" value="{{ slot.start_time }}" required />
+      <label>End Time:</label>
+      <input type="text" name="end_time" value="{{ slot.end_time }}" required />
+      <label>Subject:</label>
+      <input type="text" name="subject" value="{{ slot.subject }}" />
+      <button type="submit">Save Changes</button>
+    </form>
+    <a class="back-link" href="{{ url_for('update_slot_bp.edit_slots') }}">&larr; Back to My Slots</a>
+  </div>
+</body>
+</html>

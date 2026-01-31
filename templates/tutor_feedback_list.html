@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Feedback Received</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      background: #fff;
+      padding: 48px 56px;
+      border-radius: 22px;
+      box-shadow: 0 8px 36px rgba(0,0,0,0.12);
+      text-align: center;
+      min-width: 340px;
+      max-width: 540px;
+      animation: fadeIn 0.7s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h1 {
+      color: #2d3a4b;
+      margin-bottom: 18px;
+      font-size: 2.2em;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .back-link {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: 500;
+      margin-bottom: 18px;
+      display: inline-block;
+      transition: color 0.2s, opacity 0.3s;
+      opacity: 1;
+      font-size: 1.08em;
+      border-bottom: 1px dashed #007bff;
+    }
+    .back-link:hover {
+      color: #0056b3;
+      opacity: 0.7;
+      border-bottom: 1px solid #0056b3;
+    }
+    .no-feedback {
+      color: #888;
+      font-size: 1.18em;
+      margin-top: 28px;
+      padding: 22px 0;
+      background: linear-gradient(90deg, #f0f4fa 60%, #eaf6fb 100%);
+      border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      display: inline-block;
+      width: 85%;
+      max-width: 420px;
+      position: relative;
+    }
+    .svg-icon {
+      width: 48px;
+      height: 48px;
+      vertical-align: middle;
+      margin-bottom: 12px;
+      opacity: 0.6;
+      animation: floatIcon 2s infinite ease-in-out;
+    }
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .no-feedback .tip {
+      display: block;
+      margin-top: 18px;
+      color: #007bff;
+      font-size: 0.98em;
+      font-style: italic;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Feedback Received</h1>
+    <a class="back-link" href="{{ url_for('profile_bp.dashboard') }}">&larr; Back to Dashboard</a>
+    <div class="no-feedback">
+      <span class="svg-icon">
+        <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" fill="#c3cfe2"/><path d="M16 32c0-4 8-4 8-4s8 0 8 4" stroke="#888" stroke-width="2" fill="none"/><circle cx="18" cy="20" r="2" fill="#888"/><circle cx="30" cy="20" r="2" fill="#888"/></svg>
+      </span>
+      <br />
+      No feedback received yet.
+      <span class="tip">Tip: Encourage your students to leave feedback for a better experience!</span>
+    </div>
+  </div>
+</body>
+</html>

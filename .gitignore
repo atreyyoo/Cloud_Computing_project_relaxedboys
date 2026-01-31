@@ -1,0 +1,34 @@
+# Google OAuth Credentials
+client_secret_google.json
+
+# Environment variables
+.env
+.env.local
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Database
+*.db
+*.sqlite
+instance/
+
+# Flask
+.webassets-cache
+
+# Logs
+*.log

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Become a Tutor</title>
+    <style>
+      body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: radial-gradient(circle at 60% 40%, #e0eafc 0%, #cfdef3 100%);
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow-x: hidden;
+      }
+      .svg-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .tutor-container {
+        width: 100%;
+        max-width: 700px;
+        margin: auto;
+        position: relative;
+        z-index: 2;
+        background: none;
+        box-shadow: none;
+        border-radius: 0;
+        padding: 0;
+      }
+      .tutor-header {
+        margin-top: 0;
+        font-size: 2.2em;
+        font-weight: 800;
+        color: #2d3a4b;
+        letter-spacing: 2px;
+        text-align: center;
+        margin-bottom: 0.2em;
+        position: relative;
+        z-index: 2;
+        animation: fadeIn 0.7s;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .tutor-subtitle {
+        color: #4e5d6c;
+        font-size: 1.18em;
+        text-align: center;
+        margin-bottom: 2.2em;
+        font-weight: 500;
+        z-index: 2;
+        position: relative;
+      }
+      .success-box {
+        background: rgba(40,167,69,0.08);
+        padding: 32px 36px;
+        border-radius: 18px;
+        box-shadow: 0 4px 24px rgba(40,167,69,0.08);
+        margin-bottom: 2em;
+        text-align: center;
+        max-width: 480px;
+        margin-left: auto;
+        margin-right: auto;
+        z-index: 2;
+        position: relative;
+        animation: fadeIn 1.2s;
+        color: #28a745;
+        font-size: 1.18em;
+        font-weight: 600;
+      }
+      .success-icon {
+        width: 38px;
+        height: 38px;
+        vertical-align: middle;
+        margin-bottom: 12px;
+        opacity: 0.8;
+        animation: floatIcon 2s infinite ease-in-out;
+      }
+      @keyframes floatIcon {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+      }
+      .rules-section {
+        background: #eafaf1;
+        color: #28a745;
+        font-size: 1.08em;
+        font-weight: 500;
+        border-radius: 14px;
+        padding: 22px 20px;
+        margin-top: 2em;
+        margin-bottom: 1em;
+        box-shadow: 0 2px 12px rgba(40,167,69,0.04);
+        text-align: left;
+        animation: fadeIn 1.5s;
+      }
+      .rules-section h2 {
+        color: #28a745;
+        font-size: 1.18em;
+        font-weight: 700;
+        margin-bottom: 12px;
+        margin-top: 0;
+      }
+      .rules-section ul {
+        margin: 0 0 0 18px;
+        padding: 0;
+        font-size: 1.08em;
+      }
+      .rules-section li {
+        margin-bottom: 10px;
+        line-height: 1.5;
+        position: relative;
+        padding-left: 28px;
+      }
+      .rules-section li:before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 7px;
+        width: 18px;
+        height: 18px;
+        background: url('data:image/svg+xml;utf8,<svg fill="%2328a745" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" fill="none"/></svg>') no-repeat center center;
+        background-size: contain;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="svg-bg">
+      <svg width="100vw" height="100vh" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;width:100vw;height:100vh;">
+        <ellipse cx="1200" cy="100" rx="320" ry="120" fill="#eafaf1" opacity="0.7"/>
+        <ellipse cx="300" cy="800" rx="340" ry="100" fill="#c3cfe2" opacity="0.5"/>
+        <ellipse cx="900" cy="600" rx="180" ry="60" fill="#e0eafc" opacity="0.6"/>
+        <ellipse cx="200" cy="200" rx="120" ry="60" fill="#cfdef3" opacity="0.4"/>
+        <ellipse cx="700" cy="400" rx="220" ry="80" fill="#f5f7fa" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="tutor-container">
+      <div class="tutor-header">Welcome, Tutor!</div>
+      <div class="tutor-subtitle">You are already a tutor. Thank you for helping students succeed and being part of our community!</div>
+      <div class="success-box">
+        <span class="success-icon">
+          <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" fill="#eafaf1"/><path d="M16 32c0-4 8-4 8-4s8 0 8 4" stroke="#28a745" stroke-width="2" fill="none"/><circle cx="24" cy="20" r="6" fill="#28a745"/><path d="M21 22l3 3 5-5" stroke="#fff" stroke-width="2"/></svg>
+        </span>
+        <br>
+        <span>You're already a tutor on this platform.</span>
+      </div>
+      <div class="rules-section">
+        <h2>Code of Ethics & Rules for Tutors</h2>
+        <ul>
+          <li>Respect all students and foster a positive learning environment.</li>
+          <li>Maintain confidentiality of student information and session details.</li>
+          <li>Provide honest, constructive feedback and encourage student growth.</li>
+          <li>Be punctual and prepared for every session.</li>
+          <li>Do not engage in any form of discrimination or harassment.</li>
+          <li>Uphold academic integrity and do not assist in cheating or plagiarism.</li>
+          <li>Communicate clearly and professionally at all times.</li>
+          <li>Report any inappropriate behavior or concerns to the platform admin.</li>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>
